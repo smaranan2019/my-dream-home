@@ -83,7 +83,8 @@ function sort(room, mesh) {
 const files = ['shell', 'doors', 'entry', 'kitchen', 'living', 'gym', 'alley', 'office', 'closet', 'bath', 'master', 'partner', 'laundry', 'wet', 'guest', 'art'];
 const loader = new GLTFLoader(), bar = $('#loading i');
 let loaded = 0; const step = () => { bar.style.transform = `scaleX(${++loaded / (files.length + 2)})`; };
-const models = await Promise.all([...files.map((f) => `glb/${f}.glb`), 'fishtank.glb'].map((u) => loader.loadAsync(u).then((g) => { step(); return g.scene; })))
+const fetchModel = (u, tries = 4) => loader.loadAsync(u).catch((e) => { if (tries <= 1) throw e; return new Promise((r) => setTimeout(r, 700)).then(() => fetchModel(u, tries - 1)); }); // patchy connections get another go
+const models = await Promise.all([...files.map((f) => `glb/${f}.glb`), 'fishtank.glb'].map((u) => fetchModel(u).then((g) => { step(); return g.scene; })))
   .catch((e) => { $('#loading span').textContent = 'The home could not load. Please refresh the page.'; throw e; });
 
 const pause = () => new Promise((r) => setTimeout(r));
@@ -142,7 +143,7 @@ function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, 
 addEventListener('resize', () => { size(); if (mode !== 'walk') frame(room, 0); });
 
 // ---- views
-let mode = 'walk', room = null, yaw = 0, pitch = 0, flight = null, shadowsStale = true;
+let mode = 'orbit', room = null, yaw = 0, pitch = 0, flight = null, shadowsStale = true;
 const orbit = new OrbitControls(camera, canvas); orbit.enableDamping = true; orbit.maxPolarAngle = 1.2; orbit.minDistance = 5; orbit.maxDistance = 45; orbit.enabled = false;
 const feet = new THREE.Vector3(1, 0, 15.1);
 
@@ -284,7 +285,7 @@ function tick(now) {
   lightRoom(dt); camera.updateMatrixWorld(); if (mode !== 'walk') placeLabels();
   if (composer) composer.render(); else renderer.render(scene, camera);
 }
-orbit.target.set(7.5, 0.4, 8); size(); setMode('walk', ROOMS[0]); step();
+orbit.target.set(7.5, 0.4, 8); camera.position.set(24, 46, 52); camera.fov = 35; size(); setMode('orbit'); step();
 renderer.setAnimationLoop(tick);
 $('#loading').classList.add('gone'); setTimeout(() => $('#loading').remove(), 700);
 window.home = { map, shade, feet, setMode, visit, ROOMS, leaves, slides, rack, renderer, tick, get mode() { return mode; }, turn: (y, p = pitch) => { yaw = y; pitch = p; } };

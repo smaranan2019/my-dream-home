@@ -18,4 +18,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             f.write(self.rfile.read(size))
         self.send_response(204); self.end_headers()
 
+http.server.ThreadingHTTPServer.request_queue_size = 64
 http.server.ThreadingHTTPServer(('127.0.0.1', 8770), Handler).serve_forever()

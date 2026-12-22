@@ -14,7 +14,7 @@ A 15 × 16 m home, modelled in [Sculta](https://www.npmjs.com/package/sculta-3d)
 python3 tools/serve.py
 ```
 
-Open http://localhost:8770. It starts as a walk-through, with 3D and Plan views at the top right.
+Open http://localhost:8770. It starts in the 3D view, with Walk and Plan at the top right.
 
 - `index.html`, `css/home.css` – the page
 - `js/home.js` – views, walking, doors and lighting
