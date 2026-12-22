@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My Dream Home</title>
+<link rel="stylesheet" href="css/home.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view of the home"></canvas>
+<div id="labels"></div>
+
+<header>
+  <h1>My Dream Home</h1>
+  <div class="modes" role="group" aria-label="View">
+    <button data-mode="walk">Walk</button><button data-mode="orbit">3D</button><button data-mode="plan">Plan</button>
+  </div>
+</header>
+
+<section id="card" hidden>
+  <h2></h2>
+  <div class="row"><button id="enter">Walk inside</button><button id="photo">See picture</button></div>
+</section>
+<button id="rack" hidden>Lift the laundry rack</button>
+<p id="hint"></p>
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+<nav id="rooms" aria-label="Rooms"></nav>
+
+<dialog id="viewer"><img alt=""><div class="row"><button id="prev">Previous</button><span></span><button id="next">Next</button><button id="close">Close</button></div></dialog>
+<div id="loading"><strong>My Dream Home</strong><div class="bar"><i></i></div><span>Opening the doors</span></div>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

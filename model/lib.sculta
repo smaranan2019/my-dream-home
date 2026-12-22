@@ -1,0 +1,82 @@
+# Shared shapes and materials. Metres, Z-up. Plan x = x, plan depth = -y.
+# Furniture is drawn at the origin with its front facing -Y, then put() on the plan.
+def put(m, x, d, a=0) = m | rot(0, 0, a) | move(x, -d, 0)
+def bx(w, d, h, x=0, y=0, z=0) = box(w, d, h, z0=z, at=(x, y, 0))
+def rb(w, d, h, r, x=0, y=0, z=0) = box(w, d, h, z0=z) | bevel(all, r, segs=2) | smooth(angle=50) | move(x, y, 0)
+def cush(w, d, h, r, x=0, y=0, z=0, tilt=0) = box(w, d, h) | bevel(all, r, segs=4) | smooth(angle=80) | rot(tilt, 0, 0) | move(x, y, z + h / 2)
+def pil(w, h, x, y, z, yaw=0, t=0.2) = box(w, t, h) | bevel(all, 0.06, segs=2) | subsurf(2) | smooth(angle=80) | rot(-20, 0, yaw) | move(x, y, z + h / 2)
+def cy(r, h, x=0, y=0, z=0, s=28) = cyl(r, h, segs=s, z0=z, at=(x, y, 0)) | smooth(angle=40)
+def cx(r, h, x, y, z, s=28) = cyl(r, h, segs=s, axis="x") | smooth(angle=40) | move(x, y, z)
+def rod(x0, y0, z0, x1, y1, z1, r) = tube([(x0, y0, z0), (x1, y1, z1)], r=r) | smooth(angle=60)
+
+def Oak(m) = m | mat("oak", color=(0.55, 0.36, 0.22), roughness=0.55)
+def OakV(m) = m | mat("oak_v", color=(0.55, 0.36, 0.22), roughness=0.55)
+def Walnut(m) = m | mat("walnut", color=(0.49, 0.32, 0.21), roughness=0.5)
+def Olive(m) = m | mat("olive", color=(0.41, 0.42, 0.21), roughness=0.95)
+def Sage(m) = m | mat("sage", color=(0.60, 0.63, 0.49), roughness=0.95)
+def Terra(m) = m | mat("terracotta", color=(0.66, 0.41, 0.29), roughness=0.95)
+def Clay(m) = m | mat("clay", color=(0.77, 0.54, 0.41), roughness=0.95)
+def Cream(m) = m | mat("cream", color=(0.93, 0.89, 0.83), roughness=0.95)
+def Beige(m) = m | mat("beige", color=(0.80, 0.73, 0.65), roughness=0.95)
+def Mustard(m) = m | mat("mustard", color=(0.79, 0.59, 0.24), roughness=0.95)
+def Linen(m) = m | mat("linen", color=(0.96, 0.94, 0.90), roughness=0.95)
+def Tan(m) = m | mat("tan_leather", color=(0.64, 0.39, 0.23), roughness=0.45)
+def Dark(m) = m | mat("dark_leather", color=(0.24, 0.20, 0.17), roughness=0.5)
+def Stone(m) = m | mat("stone", color=(0.85, 0.79, 0.70), roughness=0.4)
+def Black(m) = m | mat("black", color=(0.13, 0.125, 0.115), metallic=0.4, roughness=0.45)
+def Rubber(m) = m | mat("rubber", color=(0.20, 0.20, 0.19), roughness=0.9)
+def Steel(m) = m | mat("steel", color=(0.76, 0.77, 0.77), metallic=0.85, roughness=0.28)
+def Brass(m) = m | mat("brass", color=(0.72, 0.56, 0.31), metallic=0.85, roughness=0.3)
+def Charcoal(m) = m | mat("charcoal", color=(0.215, 0.20, 0.185), roughness=0.6)
+def Quartz(m) = m | mat("quartz", color=(0.95, 0.94, 0.92), roughness=0.2)
+def Screen(m) = m | mat("screen", color=(0.05, 0.05, 0.06), metallic=0.2, roughness=0.12)
+def Splash(m) = m | mat("splash", color=(0.33, 0.31, 0.29), metallic=0.25, roughness=0.08)
+def White(m) = m | mat("ceramic", color=(0.98, 0.97, 0.95), roughness=0.2)
+def Pot(m) = m | mat("pot", color=(0.70, 0.45, 0.32), roughness=0.8)
+def Rope(m) = m | mat("rope", color=(0.80, 0.69, 0.54), roughness=1.0)
+def Glow(m) = m | mat("lampshade", color=(0.98, 0.93, 0.82), emissive=(1.0, 0.78, 0.5), emissive_strength=1.4, roughness=0.9)
+
+# leaf along +Y, about 1 long; placed many times with inst()
+def leafy(w, droop) = sheet([[((i - 1) * w * sin(pi * (0.04 + 0.9 * j / 6)), j / 6, 0.10 * sin(pi * j / 6) - droop * j * j / 36 + abs(i - 1) * w * 0.25) for i in range(3)] for j in range(7)], t=0.008) | smooth(angle=80)
+_leafA = leafy(0.34, 0.35) | mat("leaf", color=(0.30, 0.44, 0.22), roughness=0.6)
+_leafB = leafy(0.24, 0.55) | mat("leaf_dark", color=(0.19, 0.32, 0.19), roughness=0.5)
+def potty(r, h) = revolve([(0, 0), (r * 0.72, 0), (r * 0.95, h * 0.45), (r, h), (r * 0.88, h), (r * 0.85, h * 0.88), (0, h * 0.88)], segs=40) | smooth(angle=40)
+def vase(s) = revolve([(0, 0), (0.05 * s, 0), (0.09 * s, 0.08 * s), (0.035 * s, 0.18 * s), (0.042 * s, 0.22 * s), (0, 0.2 * s)], segs=32) | smooth(angle=60)
+def shade(s) = revolve([(0.15 * s, 0), (0.10 * s, 0.17 * s), (0.095 * s, 0.17 * s), (0.145 * s, 0), (0.15 * s, 0)], segs=40) | smooth(angle=40)
+def lampfoot(s) = revolve([(0, 0), (0.07 * s, 0), (0.09 * s, 0.07 * s), (0.045 * s, 0.18 * s), (0.012, 0.2 * s), (0.012, 0.36 * s), (0, 0.36 * s)], segs=32) | smooth(angle=60)
+def stemx(k, t) = cos(k * 2.1) * 0.17 * t
+def stemy(k, t) = sin(k * 2.1) * 0.17 * t
+
+# sofa parts: n seats of width s, depth p, running along x from x0
+def seats(n, s, p, x0) = [cush(s - 0.012, p - 0.2, 0.22, 0.075, x0 + s * (i + 0.5), -0.09, 0.25) for i in range(n)]
+def backs(n, s, p, x0) = [cush(s - 0.02, 0.25, 0.46, 0.11, x0 + s * (i + 0.5), p / 2 - 0.23, 0.42, -10) for i in range(n)]
+def plinth(w, p, x) = rb(w, p, 0.24, 0.05, x, 0, 0.05)
+
+# beds, headboard at +Y
+def bframe(w, l) = [rb(w + 0.1, l + 0.06, 0.18, 0.03, 0, 0, 0.1), bx(w - 0.3, l - 0.3, 0.12)]
+def bhead(w, l) = [cush((w + 0.3) / round((w + 0.3) / 0.23) - 0.004, 0.13, 0.95, 0.055, -(w + 0.3) / 2 + (w + 0.3) / round((w + 0.3) / 0.23) * (i + 0.5), l / 2 + 0.1, 0.12) for i in range(round((w + 0.3) / 0.23))]
+def bmatt(w, l) = cush(w, l, 0.24, 0.07, 0, 0, 0.28)
+def bduvet(w, l) = cush(w + 0.1, l * 0.68, 0.17, 0.08, 0, -l * 0.165, 0.42)
+def bfold(w, l) = cush(w + 0.115, 0.34, 0.19, 0.09, 0, l * 0.15, 0.415)
+def bthrow(w, l) = cush(w + 0.135, l * 0.26, 0.19, 0.085, 0, -l * 0.31, 0.415)
+
+# finishes for the bathrooms, laundry, art and massage chair
+def TileG(m) = m | mat("tile_green", color=(0.16, 0.29, 0.22), roughness=0.18)
+def TileC(m) = m | mat("tile_cream", color=(0.91, 0.86, 0.78), roughness=0.25)
+def Marble(m) = m | mat("marble", color=(0.88, 0.84, 0.78), roughness=0.22)
+def Wicker(m) = m | mat("wicker", color=(0.70, 0.52, 0.33), roughness=0.95)
+def Amber(m) = m | mat("amber", color=(0.30, 0.14, 0.06), roughness=0.15)
+def Mirror(m) = m | mat("mirror", color=(0.92, 0.94, 0.94), metallic=1.0, roughness=0.02)
+def Glass(m) = m | mat("glass", color=(0.90, 0.95, 0.94), alpha=0.14, roughness=0.03)
+def Hide(m) = m | mat("cream_leather", color=(0.86, 0.77, 0.67), roughness=0.5)
+def Pod(m) = m | mat("pod_green", color=(0.35, 0.39, 0.30), roughness=0.38)
+def Led(m) = m | mat("led", color=(1.0, 0.85, 0.6), emissive=(1.0, 0.72, 0.4), emissive_strength=2.5, roughness=0.9)
+def SageP(m) = m | mat("sage_paint", color=(0.55, 0.60, 0.47), roughness=0.45)
+def ell(a, b, n=40) = [(a * cos(2 * pi * i / n), b * sin(2 * pi * i / n)) for i in range(n)]
+# toilet, front at -Y, back against the wall at y = 0.33
+def wc(h) = loft([(h, ell(0.12, 0.17)), (h + 0.12, ell(0.15, 0.21)), (0.40, ell(0.185, 0.27))], segs=40) | smooth(angle=60)
+def wclid() = loft([(0.402, ell(0.187, 0.272)), (0.425, ell(0.19, 0.275)), (0.44, ell(0.175, 0.26))], segs=40) | smooth(angle=30)
+def bottle(x, y, z, s=1) = cy(0.032 * s, 0.13 * s, x, y, z) | add(cy(0.011 * s, 0.05 * s, x, y, z + 0.125 * s)) | add(bx(0.04 * s, 0.012 * s, 0.012 * s, x - 0.012 * s, y, z + 0.17 * s))
+def towel(x, y, z) = cush(0.3, 0.2, 0.055, 0.025, x, y, z)
+# coloured book number i in a cubby starting at (x, z)
+def tome(i, x, z, d=0.18) = box(0.022 + 0.011 * rand(i, 1), d + 0.03 * rand(i, 2), 0.22 + 0.08 * rand(i, 3), z0=z, at=(x, 0, 0))

@@ -1,0 +1,35 @@
+# Wabi-sabi plaster relief: thick sand plaster, combed ribs, olive arch, terracotta blocks.
+# Drawn 1.0 wide x 1.4 high facing -Y, then hung in four places.
+def up(m) = m | rot(90, 0, 0)
+_blob = [(0.0, 0.0), (0.27, 0.0), (0.26, 0.16), (0.3, 0.3), (0.28, 0.42), (0.31, 0.5), (0.27, 0.56), (0.14, 0.55), (0.0, 0.57)]
+_arch = [(0.28, 0.0)] + [(0.355 + 0.265 * cos(pi - pi * i / 20) - 0.02, 0.56 + 0.24 * sin(pi * i / 20)) for i in range(21)] + [(0.62, 0.0)]
+_hill = extrude2d([(0.44, 0.0), (0.45, 0.1), (0.5, 0.2), (0.56, 0.27), (0.62, 0.3), (0.62, 0.0)], 0.0, 0.05)
+_right = extrude2d([(0.625, 0.0), (1.0, 0.0), (1.0, 0.36), (0.86, 0.4), (0.64, 0.36)], 0.0, 0.05)
+_tall = extrude2d([(0.64, 0.37), (0.86, 0.41), (0.88, 0.8), (0.76, 0.86), (0.63, 0.84)], 0.0, 0.05)
+_topl = extrude2d([(0.06, 1.34), (0.42, 1.4), (0.48, 1.4), (0.46, 1.06), (0.36, 1.12), (0.24, 1.2), (0.12, 1.22)], 0.0, 0.05)
+_mid = extrude2d([(0.09, 0.82), (0.1, 0.96), (0.24, 0.98), (0.44, 0.86), (0.6, 0.77), (0.62, 0.58), (0.5, 0.74), (0.34, 0.82)], 0.0, 0.05)
+_ribs = [cyl(0.0075, 1.4, segs=12, axis="y", at=(0.012 + 0.0195 * i, 0.7, 0.026)) for i in range(51)]
+_wide = [cyl(0.012, 1.4, segs=12, axis="y", at=(0.02 + 0.034 * i, 0.7, 0.026)) for i in range(30)]
+_sand = up(extrude2d([(0, 0), (1, 0), (1, 1.4), (0, 1.4)], 0.0, 0.026)) | mat("art_sand", color=(0.80, 0.70, 0.56), roughness=1.0)
+_pale = up([extrude2d([(0.0, 0.98), (0.08, 1.0), (0.2, 1.02), (0.36, 1.0), (0.5, 0.88), (0.6, 0.8), (0.62, 0.98), (0.56, 1.1), (0.4, 1.1), (0.3, 1.18), (0.1, 1.2), (0.0, 1.26)], 0.02, 0.036), extrude2d([(0.62, 0.88), (0.8, 0.88), (0.94, 0.94), (0.97, 1.05), (0.86, 1.1), (0.62, 1.08)], 0.02, 0.039), extrude2d([(0.5, 1.12), (0.76, 1.14), (0.82, 1.28), (0.7, 1.4), (0.5, 1.4)], 0.02, 0.034)]) | mat("art_pale", color=(0.90, 0.83, 0.72), roughness=1.0)
+_green = up(extrude2d(_arch, 0.02, 0.038)) | mat("art_olive", color=(0.33, 0.37, 0.18), roughness=0.95)
+_green2 = up([cyl(0.0075, 0.32, segs=12, axis="y", at=(0.45 + 0.0195 * i, 0.16, 0.038)) for i in range(9)] | intersect(_hill)) | mat("art_olive", color=(0.33, 0.37, 0.18), roughness=0.95)
+_red = up([extrude2d(_blob, 0.02, 0.043), extrude2d([(0.84, 1.4), (1.0, 1.4), (1.0, 1.12), (0.93, 1.14), (0.86, 1.2), (0.8, 1.3)], 0.02, 0.042)]) | mat("art_red", color=(0.68, 0.30, 0.18), roughness=0.95)
+_rib1 = up(union(_ribs) | intersect(_right)) | mat("art_rib", color=(0.74, 0.55, 0.36), roughness=1.0)
+_rib2 = up(union(_wide) | intersect(_tall)) | mat("art_pale", color=(0.90, 0.83, 0.72), roughness=1.0)
+_rib3 = up(union(_ribs) | intersect(_topl)) | mat("art_rib", color=(0.74, 0.55, 0.36), roughness=1.0)
+_rib4 = up(union(_ribs) | intersect(_mid)) | mat("art_rib", color=(0.74, 0.55, 0.36), roughness=1.0)
+_edge = Oak([bx(0.018, 0.055, 1.436, -0.009, -0.026, -0.018), bx(0.018, 0.055, 1.436, 1.009, -0.026, -0.018), bx(1.0, 0.055, 0.018, 0.5, -0.026, -0.018), bx(1.0, 0.055, 0.018, 0.5, -0.026, 1.4)])
+_at = [(10.9, -8.135, 1.2), (7.165, -2.75, 0.75), (3.838, -0.75, 1.0), (6.95, -15.99, 1.35)]
+_rt = [(0, 0, 180), (0, 0, 90), (0, 0, -90), (0, 0, 180)]
+_sc = [(1.5, 1.0, 0.85), (1.0, 1.0, 1.15), (0.75, 1.0, 0.9), (0.7, 1.0, 0.75)]
+sand = inst(_sand, at=_at, rot=_rt, scale=_sc)
+pale = inst(_pale, at=_at, rot=_rt, scale=_sc)
+green = inst(_green, at=_at, rot=_rt, scale=_sc)
+green2 = inst(_green2, at=_at, rot=_rt, scale=_sc)
+red = inst(_red, at=_at, rot=_rt, scale=_sc)
+rib1 = inst(_rib1, at=_at, rot=_rt, scale=_sc)
+rib2 = inst(_rib2, at=_at, rot=_rt, scale=_sc)
+rib3 = inst(_rib3, at=_at, rot=_rt, scale=_sc)
+rib4 = inst(_rib4, at=_at, rot=_rt, scale=_sc)
+edge = inst(_edge, at=_at, rot=_rt, scale=_sc)

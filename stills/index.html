@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream home stills</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px clamp(16px, 4vw, 56px) 64px; background: #f6f1e7; color: #37332f; font: 16px/1.5 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 650; }
+  a { color: #56591a; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 28px 20px; }
+  figure { margin: 0; }
+  .frame { display: grid; place-items: center; width: 100%; aspect-ratio: 8 / 5; border-radius: 6px; overflow: hidden; background: #e6dccb; color: #6d6250; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  figcaption { margin-top: 8px; font-weight: 550; }
+</style>
+</head>
+<body>
+<header><h1>Dream home stills</h1><span id="count" role="status"></span><a href="../floor-plan.png">Floor plan</a></header>
+<main></main>
+<script type="module">
+  const SHOTS = { living: 'Living room', music: 'Living room, vinyl console', entry: 'Entry', kitchen: 'Open kitchen', gym: 'Gym, front of the rack', gymwindow: 'Gym, facing the window',
+    alley: 'Library, dog den and cat tree', office: 'My office', closet: 'Walk-in wardrobe', master: 'Master bedroom', lounge: 'Master bedroom, from the sofa', massage: 'Massage chair', bath: 'Master bathroom',
+    guest: 'Guest bathroom', wet: 'Wet kitchen', laundry: 'Laundry', partner: "Partner's cinema room", partnerbed: "Partner's room, bed and desk" };
+  const main = document.querySelector('main'), shown = {};
+  for (const [id, label] of Object.entries(SHOTS)) {
+    main.insertAdjacentHTML('beforeend', `<figure id="${id}"><div class="frame">Waiting to render</div><figcaption>${label}</figcaption></figure>`);
+  }
+  // look for new or re-rendered pictures every few seconds
+  async function refresh() {
+    await Promise.all(Object.entries(SHOTS).map(async ([id, label]) => {
+      const res = await fetch(`${id}.png`, { method: 'HEAD' }).catch(() => null);
+      const stamp = res?.ok && res.headers.get('Last-Modified');
+      if (!stamp || shown[id] === stamp) return;
+      shown[id] = stamp;
+      document.querySelector(`#${id} .frame`).innerHTML = `<a href="${id}.png"><img src="${id}.png?t=${encodeURIComponent(stamp)}" alt="${label}"></a>`;
+    }));
+    const n = Object.keys(shown).length, all = Object.keys(SHOTS).length;
+    document.getElementById('count').textContent = n < all ? `${n} of ${all} ready. New ones appear by themselves.` : `All ${all} ready`;
+    setTimeout(refresh, 5000);
+  }
+  refresh();
+</script>
+</body>
+</html>
