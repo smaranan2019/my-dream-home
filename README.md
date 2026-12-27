@@ -2,13 +2,17 @@
 
 A 15 × 16 m home, modelled in [Sculta](https://www.npmjs.com/package/sculta-3d) from a hand-drawn plan.
 
+**Walk through it online:** https://smaranan2019.github.io/my-dream-home/
+
+![The 3D overview of the home, with each room labelled](overview.webp)
+
 - `floor-plan.svg` / `.png` – the labelled layout
 - `model/lib.sculta` – shared shapes, colours and materials
 - `model/<room>.sculta` – one file per room, in floor-plan coordinates (`shell` is the walls and windows)
 - `glb/` – the built models
 - `stills/` – rendered photos of each room
 
-## Walk through it
+## Run it locally
 
 ```bash
 python3 tools/serve.py
